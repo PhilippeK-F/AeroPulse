@@ -1,0 +1,6 @@
+name: wind_shear
+anomalies:
+  - name: altitude_drop
+    trigger_probability: 0.002
+    duration_frames: 15
+    affected_fields: [altitude_m]

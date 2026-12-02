@@ -1,0 +1,35 @@
+﻿{
+  "title": "Flight Overview",
+  "uid": "aeropulse-overview",
+  "schemaVersion": 39,
+  "time": { "from": "now-15m", "to": "now" },
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Altitude moyenne par vol (1 min)",
+      "datasource": { "type": "postgres", "uid": "PgSQL" },
+      "targets": [
+        {
+          "rawSql": "SELECT bucket AS time, flight_id, avg_alt FROM telemetry_1min WHERE bucket >= $__timeFrom() AND bucket <= $__timeTo() ORDER BY 1",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 0 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Temperature (1 min)",
+      "datasource": { "type": "postgres", "uid": "PgSQL" },
+      "targets": [
+        {
+          "rawSql": "SELECT bucket AS time, flight_id, avg_temp FROM telemetry_1min WHERE bucket >= $__timeFrom() AND bucket <= $__timeTo() ORDER BY 1",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 12 }
+    }
+  ]
+}

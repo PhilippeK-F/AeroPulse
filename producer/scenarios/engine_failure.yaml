@@ -1,0 +1,6 @@
+name: engine_failure
+anomalies:
+  - name: engine_overheat
+    trigger_probability: 0.001
+    duration_frames: 30
+    affected_fields: [temperature_c]

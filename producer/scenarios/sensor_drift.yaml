@@ -1,0 +1,6 @@
+name: sensor_drift
+anomalies:
+  - name: pressure_drift
+    trigger_probability: 0.0005
+    duration_frames: 120
+    affected_fields: [pressure_hpa]
